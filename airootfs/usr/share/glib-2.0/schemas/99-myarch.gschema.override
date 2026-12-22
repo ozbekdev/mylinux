@@ -1,0 +1,44 @@
+[org.cinnamon.desktop.background]
+picture-uri='file:///usr/share/backgrounds/myarch/turkistan.jpeg'
+picture-options='zoom'
+
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/myarch/turkistan.jpeg'
+picture-uri-dark='file:///usr/share/backgrounds/myarch/turkistan.jpeg'
+
+[org.cinnamon.desktop.interface]
+gtk-theme='MacTahoe-Dark'
+icon-theme='Qogir-Dark'
+cursor-theme='Qogir-Dark'
+font-name='Space Grotesk 11'
+
+[org.cinnamon.theme]
+name='MacTahoe-Dark'
+
+[org.cinnamon.desktop.wm.preferences]
+theme='MacTahoe-Dark'
+titlebar-font='Space Grotesk Bold 11'
+button-layout=':minimize,maximize,close'
+
+[org.cinnamon.desktop.default-applications.terminal]
+exec='gnome-terminal'
+
+[org.gnome.desktop.interface]
+gtk-theme='MacTahoe-Dark'
+icon-theme='Qogir-Dark'
+cursor-theme='Qogir-Dark'
+font-name='Space Grotesk 11'
+document-font-name='Space Grotesk 11'
+monospace-font-name='Hack Nerd Font 12'
+font-antialiasing='rgba'
+font-hinting='slight'
+color-scheme='prefer-dark'
+
+[org.nemo.desktop]
+home-icon-visible=true
+trash-icon-visible=false
+computer-icon-visible=false
+volumes-visible=false
+
+[org.cinnamon.desktop.keybindings.media-keys]
+screenshot=@as []

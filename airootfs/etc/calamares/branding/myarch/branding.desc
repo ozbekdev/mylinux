@@ -1,0 +1,32 @@
+---
+componentName: myarch
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,520px
+windowPlacement: center
+
+strings:
+    productName:         MyArch
+    shortProductName:    MyArch
+    version:             Rolling
+    shortVersion:        Rolling
+    versionedName:       MyArch Rolling
+    shortVersionedName:  MyArch
+    bootloaderEntryName: MyArch
+    productUrl:          https://archlinux.org/
+    supportUrl:          https://wiki.archlinux.org/
+
+images:
+    productIcon:         "squid.png"
+    productLogo:         "squid.png"
+    productWelcome:      "languages.png"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+style:
+   SidebarBackground:        "#22252a"
+   SidebarText:              "#e6e6e6"
+   SidebarTextCurrent:       "#ffffff"
+   SidebarBackgroundCurrent: "#367bf0"

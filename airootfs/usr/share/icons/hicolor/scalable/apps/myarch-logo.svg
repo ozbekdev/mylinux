@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="myarchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4d94ff"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 10 L114 112 L94 112 L64 49 L34 112 L14 112 Z" fill="url(#myarchGrad)"/>
+  <path d="M64 68 L82 106 L70 106 L64 92 L58 106 L46 106 Z" fill="#e6edf3"/>
+</svg>

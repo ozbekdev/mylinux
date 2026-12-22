@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MODE=$(zenity --list --radiolist \
+    --title="MyArch Installer" \
+    --text="Select installation mode:" \
+    --width=520 --height=230 \
+    --column="Select" --column="Mode" --column="Description" \
+    TRUE "Online" "Update mirrors (UZ/KZ/AT/DE) and install latest packages" \
+    FALSE "Offline" "Install directly from ISO without internet" 2>/dev/null) || exit 0
+
+if [[ "${MODE}" == "Online" ]]; then
+    if ! curl -fsI --connect-timeout 5 https://archlinux.org >/dev/null 2>&1; then
+        if zenity --question \
+            --title="No Internet Connection" \
+            --text="No internet connection detected.\nDo you want to continue with Offline installation?" \
+            --ok-label="Continue Offline" \
+            --cancel-label="Close" \
+            --width=420 2>/dev/null; then
+            MODE="Offline"
+        else
+            exit 0
+        fi
+    fi
+fi
+
+if [[ "${MODE}" == "Online" ]]; then
+    printf 'online\n' | sudo tee /run/myarch-install-mode >/dev/null
+else
+    printf 'offline\n' | sudo tee /run/myarch-install-mode >/dev/null
+fi
+
+if [[ -f /run/archiso/copytoram/airootfs.sfs && ! -e /run/archiso/bootmnt/myarch/x86_64/airootfs.sfs ]]; then
+    sudo mkdir -p /run/archiso/bootmnt/myarch/x86_64
+    sudo ln -sf /run/archiso/copytoram/airootfs.sfs /run/archiso/bootmnt/myarch/x86_64/airootfs.sfs
+fi
+
+CALAMARES_LANG="${LANG:-en_US.UTF-8}"
+if [[ -f /run/myarch-lang ]]; then
+    CALAMARES_LANG="$(tr -d '[:space:]' < /run/myarch-lang)"
+fi
+
+exec sudo --preserve-env=DISPLAY,XAUTHORITY,WAYLAND_DISPLAY,XDG_RUNTIME_DIR LANG="${CALAMARES_LANG}" calamares

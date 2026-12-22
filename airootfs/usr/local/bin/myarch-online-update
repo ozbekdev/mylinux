@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${1:-}" == "--from-host" ]]; then
+    MODE="offline"
+    if [[ -f /run/myarch-install-mode ]]; then
+        MODE="$(tr -d '[:space:]' < /run/myarch-install-mode)"
+    fi
+
+    if [[ "${MODE}" != "online" ]]; then
+        echo "==> Offline mode selected. Skipping mirror & online package update."
+        exit 0
+    fi
+
+    ROOT_DIR="$(ls -d /tmp/calamares-root-* 2>/dev/null | head -n1 || true)"
+    if [[ -z "${ROOT_DIR}" || ! -d "${ROOT_DIR}" ]]; then
+        echo "==> Target root mount point not found, skipping online update."
+        exit 0
+    fi
+
+    exec chroot "${ROOT_DIR}" /usr/local/bin/myarch-online-update
+fi
+
+RESOLV_LINK=""
+if [[ -L /etc/resolv.conf ]]; then
+    RESOLV_LINK="$(readlink /etc/resolv.conf)"
+    rm -f /etc/resolv.conf
+    printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n' > /etc/resolv.conf
+elif [[ ! -s /etc/resolv.conf ]]; then
+    printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n' > /etc/resolv.conf
+fi
+
+cleanup_resolv() {
+    if [[ -n "${RESOLV_LINK}" ]]; then
+        ln -sf "${RESOLV_LINK}" /etc/resolv.conf
+    fi
+}
+trap cleanup_resolv EXIT
+
+if ! curl -fsI --connect-timeout 5 https://archlinux.org >/dev/null 2>&1; then
+    echo "==> No internet connection detected. Continuing offline installation."
+    exit 0
+fi
+
+echo "==> Internet detected. Updating mirrors (Uzbekistan, Kazakhstan, Austria, Germany)..."
+reflector --country Uzbekistan,Kazakhstan,Austria,Germany --latest 15 --protocol https --sort rate --save /etc/pacman.d/mirrorlist || \
+reflector --country Uzbekistan,Kazakhstan,Austria,Germany --protocol https --sort rate --save /etc/pacman.d/mirrorlist || true
+
+echo "==> Syncing and updating official packages from mirrors..."
+pacman-key --init
+pacman-key --populate archlinux
+pacman -Syu --noconfirm

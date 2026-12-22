@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MyArch GNOME Terminal Setup
+Exec=/usr/local/bin/myarch-terminal-setup
+OnlyShowIn=X-Cinnamon;GNOME;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=2

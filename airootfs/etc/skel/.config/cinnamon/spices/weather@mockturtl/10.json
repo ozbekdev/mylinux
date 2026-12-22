@@ -1,0 +1,14 @@
+{
+  "manualLocation": {
+    "type": "checkbox",
+    "value": true
+  },
+  "location": {
+    "type": "entry",
+    "value": "41.2995,69.2401"
+  },
+  "locationLabelOverride": {
+    "type": "entry",
+    "value": "Tashkent"
+  }
+}

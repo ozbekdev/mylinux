@@ -1,0 +1,14 @@
+{
+  "pinned-apps": {
+    "type": "generic",
+    "value": [
+      "org.gnome.Nautilus.desktop",
+      "org.gnome.Terminal.desktop",
+      "antigravity-ide.desktop",
+      "com.microsoft.VSCode.desktop",
+      "org.telegram.desktop.desktop",
+      "google-chrome.desktop",
+      "org.anvar.SystemManager.desktop"
+    ]
+  }
+}

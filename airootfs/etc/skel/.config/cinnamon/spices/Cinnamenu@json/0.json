@@ -1,0 +1,14 @@
+{
+  "menu-icon-custom": {
+    "type": "checkbox",
+    "value": true
+  },
+  "menu-icon": {
+    "type": "iconfilechooser",
+    "value": "/usr/share/pixmaps/myarch-logo.svg"
+  },
+  "menu-label": {
+    "type": "entry",
+    "value": ""
+  }
+}

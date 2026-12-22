@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+[[ -f /run/myarch-lang-selected ]] && exit 0
+
+CHOICE=$(zenity --list --radiolist \
+    --title="MyArch — Language / Til / Язык" \
+    --text="Select system language:" \
+    --width=460 --height=290 \
+    --column="" --column="Language" --column="Locale" \
+    TRUE  "O'zbekcha (Uzbek)"   "uz_UZ.UTF-8" \
+    FALSE "Қазақша (Kazakh)"    "kk_KZ.UTF-8" \
+    FALSE "Кыргызча (Kyrgyz)"   "ky_KG" \
+    FALSE "English"             "en_US.UTF-8" \
+    FALSE "Русский (Russian)"   "ru_RU.UTF-8" 2>/dev/null) || CHOICE="English"
+
+case "${CHOICE}" in
+    "O'zbekcha (Uzbek)")
+        LOCALE="uz_UZ.UTF-8"
+        WALLPAPER="/usr/share/backgrounds/myarch/uzbekistan.jpeg"
+        KBLAYOUT="['us', 'uz+latin']"
+        ;;
+    "Қазақша (Kazakh)")
+        LOCALE="kk_KZ.UTF-8"
+        WALLPAPER="/usr/share/backgrounds/myarch/kazakhstan.jpeg"
+        KBLAYOUT="['us', 'kz']"
+        ;;
+    "Кыргызча (Kyrgyz)")
+        LOCALE="ky_KG"
+        WALLPAPER="/usr/share/backgrounds/myarch/kyrgyzstan.jpeg"
+        KBLAYOUT="['us', 'kg']"
+        ;;
+    "Русский (Russian)")
+        LOCALE="ru_RU.UTF-8"
+        WALLPAPER="/usr/share/backgrounds/myarch/turkistan.jpeg"
+        KBLAYOUT="['us', 'ru']"
+        ;;
+    *)
+        LOCALE="en_US.UTF-8"
+        WALLPAPER="/usr/share/backgrounds/myarch/turkistan.jpeg"
+        KBLAYOUT="['us']"
+        ;;
+esac
+
+printf '%s\n' "${LOCALE}" | sudo tee /run/myarch-lang >/dev/null
+printf 'LANG=%s\n' "${LOCALE}" | sudo tee /etc/locale.conf >/dev/null
+sudo touch /run/myarch-lang-selected
+
+gsettings set org.cinnamon.desktop.background picture-uri "file://${WALLPAPER}"
+gsettings set org.cinnamon.desktop.background picture-options 'zoom'
+gsettings set org.gnome.desktop.background picture-uri "file://${WALLPAPER}"
+gsettings set org.gnome.desktop.background picture-uri-dark "file://${WALLPAPER}"
+gsettings set org.gnome.libgnomekbd.keyboard layouts "${KBLAYOUT}" 2>/dev/null || true

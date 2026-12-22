@@ -1,0 +1,14 @@
+// Uzbek keyboard layout with Updated Latin Alphabet (Ö, Ğ, Ş, Ç) via AltGr
+
+default partial alphanumeric_keys
+xkb_symbols "latin" {
+    include "us"
+    include "level3(ralt_switch)"
+    name[Group1]= "Uzbek (Latin)";
+
+    key <AC11> {[ U02BB, quotedbl, apostrophe, quotedbl ]};
+    key <AD09> {[ o, O, odiaeresis, Odiaeresis ]};
+    key <AC05> {[ g, G, gbreve, Gbreve ]};
+    key <AC02> {[ s, S, scedilla, Scedilla ]};
+    key <AB03> {[ c, C, ccedilla, Ccedilla ]};
+};

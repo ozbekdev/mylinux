@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+
+STAMP="${HOME}/.config/.myarch-terminal-configured"
+[[ -f "${STAMP}" ]] && exit 0
+
+# Ensure English XDG user directories
+LC_ALL=en_US.UTF-8 xdg-user-dirs-update --force 2>/dev/null || true
+
+# Ensure gnome-keyring permissions and daemon
+if [[ -d "${HOME}/.local/share/keyrings" ]]; then
+    chmod 700 "${HOME}/.local/share/keyrings"
+    chmod 600 "${HOME}/.local/share/keyrings"/* 2>/dev/null || true
+fi
+if command -v gnome-keyring-daemon >/dev/null 2>&1; then
+    eval "$(gnome-keyring-daemon --start --components=secrets,pkcs11 2>/dev/null)" || true
+    export GNOME_KEYRING_CONTROL
+fi
+
+# Cinnamon and GTK minimalist dark theme configuration
+gsettings set org.cinnamon.desktop.interface gtk-theme 'MacTahoe-Dark'
+gsettings set org.cinnamon.desktop.interface icon-theme 'Qogir-Dark'
+gsettings set org.cinnamon.desktop.interface cursor-theme 'Qogir-Dark'
+gsettings set org.cinnamon.desktop.interface font-name 'Space Grotesk 11'
+gsettings set org.cinnamon.desktop.interface gtk-enable-animations true
+gsettings set org.cinnamon.theme name 'MacTahoe-Dark'
+gsettings set org.cinnamon.desktop.wm.preferences theme 'MacTahoe-Dark'
+gsettings set org.cinnamon.desktop.wm.preferences titlebar-font 'Space Grotesk Bold 11'
+gsettings set org.cinnamon.desktop.wm.preferences button-layout ':minimize,maximize,close'
+gsettings set org.cinnamon.desktop.default-applications.terminal exec 'gnome-terminal'
+gsettings set org.gnome.desktop.interface gtk-theme 'MacTahoe-Dark'
+gsettings set org.gnome.desktop.interface icon-theme 'Qogir-Dark'
+gsettings set org.gnome.desktop.interface cursor-theme 'Qogir-Dark'
+gsettings set org.gnome.desktop.interface font-name 'Space Grotesk 11'
+gsettings set org.gnome.desktop.interface document-font-name 'Space Grotesk 11'
+gsettings set org.gnome.desktop.interface monospace-font-name 'Hack Nerd Font 12'
+gsettings set org.gnome.desktop.interface font-antialiasing 'rgba'
+gsettings set org.gnome.desktop.interface font-hinting 'slight'
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+
+# Minimalist wallpaper
+gsettings set org.cinnamon.desktop.background picture-uri 'file:///usr/share/backgrounds/myarch/turkistan.jpeg'
+gsettings set org.cinnamon.desktop.background picture-options 'zoom'
+gsettings set org.gnome.desktop.background picture-uri 'file:///usr/share/backgrounds/myarch/turkistan.jpeg'
+gsettings set org.gnome.desktop.background picture-uri-dark 'file:///usr/share/backgrounds/myarch/turkistan.jpeg'
+
+# Keep desktop clean and minimalist
+gsettings set org.nemo.desktop show-desktop-icons true
+gsettings set org.nemo.desktop home-icon-visible true
+gsettings set org.nemo.desktop trash-icon-visible false
+gsettings set org.nemo.desktop computer-icon-visible false
+gsettings set org.nemo.desktop volumes-visible false
+
+# Cinnamon bottom panel layout
+gsettings set org.cinnamon panels-enabled "['1:0:bottom']"
+gsettings set org.cinnamon panels-height "['1:38']"
+gsettings set org.cinnamon enabled-applets "['panel1:left:0:Cinnamenu@json:0', 'panel1:left:1:grouped-window-list@cinnamon.org:1', 'panel1:right:0:weather@mockturtl:10', 'panel1:right:1:systray@cinnamon.org:2', 'panel1:right:2:keyboard@cinnamon.org:3', 'panel1:right:3:network@cinnamon.org:4', 'panel1:right:4:sound@cinnamon.org:5', 'panel1:right:5:power@cinnamon.org:6', 'panel1:right:6:calendar@cinnamon.org:7', 'panel1:right:7:notifications@cinnamon.org:8', 'panel1:right:8:show-desktop@cinnamon.org:9']"
+
+# Default browser
+xdg-settings set default-web-browser google-chrome.desktop 2>/dev/null || true
+
+# Shortcuts: Print Screen -> flameshot gui, Alt + T -> gnome-terminal
+gsettings set org.cinnamon.desktop.keybindings.media-keys screenshot "[]"
+gsettings set org.cinnamon.desktop.keybindings custom-list "['custom0', 'custom1']"
+gsettings set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom0/ name 'Flameshot'
+gsettings set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom0/ command 'env QT_QPA_PLATFORM=xcb flameshot gui'
+gsettings set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom0/ binding "['Print']"
+gsettings set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom1/ name 'Terminal'
+gsettings set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom1/ command 'gnome-terminal'
+gsettings set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom1/ binding "['<Alt>t']"
+
+# GNOME Terminal minimalist configuration
+gsettings set org.gnome.Terminal.Legacy.Settings default-show-menubar false
+PROFILE_ID="$(gsettings get org.gnome.Terminal.ProfilesList default | tr -d "'")"
+if [[ -z "${PROFILE_ID}" ]]; then
+    PROFILE_ID="b1dcc9dd-5262-4d8d-a863-c897e6d979b9"
+    gsettings set org.gnome.Terminal.ProfilesList list "['${PROFILE_ID}']"
+    gsettings set org.gnome.Terminal.ProfilesList default "'${PROFILE_ID}'"
+fi
+
+PROFILE_PATH="/org/gnome/terminal/legacy/profiles:/:${PROFILE_ID}/"
+gsettings set "org.gnome.Terminal.Legacy.Profile:${PROFILE_PATH}" use-system-font false
+gsettings set "org.gnome.Terminal.Legacy.Profile:${PROFILE_PATH}" font 'Hack Nerd Font 16'
+gsettings set "org.gnome.Terminal.Legacy.Profile:${PROFILE_PATH}" default-size-columns 100
+gsettings set "org.gnome.Terminal.Legacy.Profile:${PROFILE_PATH}" default-size-rows 25
+gsettings set "org.gnome.Terminal.Legacy.Profile:${PROFILE_PATH}" cursor-shape 'ibeam'
+gsettings set "org.gnome.Terminal.Legacy.Profile:${PROFILE_PATH}" scrollbar-policy 'never'
+gsettings set "org.gnome.Terminal.Legacy.Profile:${PROFILE_PATH}" use-theme-colors false
+gsettings set "org.gnome.Terminal.Legacy.Profile:${PROFILE_PATH}" background-color 'rgb(24,26,31)'
+gsettings set "org.gnome.Terminal.Legacy.Profile:${PROFILE_PATH}" foreground-color 'rgb(220,223,228)'
+
+mkdir -p "${HOME}/.config"
+touch "${STAMP}"

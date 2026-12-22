@@ -1,0 +1,8 @@
+.aur-build/
+out/
+work/
+custom-repo/*.pkg.tar.zst
+custom-repo/*.pkg.tar.zst.sig
+custom-repo/*.db*
+custom-repo/*.files*
+!custom-repo/.gitkeep

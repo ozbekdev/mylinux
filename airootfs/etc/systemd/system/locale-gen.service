@@ -1,0 +1,15 @@
+[Unit]
+Description=Generate locales
+Before=display-manager.service systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/glib-compile-schemas /usr/share/glib-2.0/schemas
+ExecStartPre=/usr/bin/cp -f /usr/local/share/myarch/xkb-uz /usr/share/X11/xkb/symbols/uz
+ExecStartPre=/usr/bin/cp -rf /usr/local/share/myarch/locale/. /usr/share/locale/
+ExecStartPre=/usr/bin/fc-cache -f
+ExecStart=/usr/bin/locale-gen
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

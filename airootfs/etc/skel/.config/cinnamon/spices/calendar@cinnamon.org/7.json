@@ -1,0 +1,10 @@
+{
+  "use-custom-format": {
+    "type": "switch",
+    "value": true
+  },
+  "custom-format": {
+    "type": "entry",
+    "value": "%H:%M"
+  }
+}
